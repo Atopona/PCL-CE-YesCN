@@ -30,7 +30,10 @@ public static class Lang
     private static readonly HashSet<string> _UnrestrictedTimeZones =
     [
         with(StringComparer.OrdinalIgnoreCase),
-        "China Standard Time"
+        "China Standard Time",
+        "Asia/Shanghai",
+        "Asia/Urumqi",
+        "PRC"
     ];
 
     private static readonly HashSet<string> _UnrestrictedCultures =

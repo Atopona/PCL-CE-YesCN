@@ -66,40 +66,11 @@ public static class RestrictedFeatures
     public static IRestrictedFeatures? Current =>
         ApplicationRuntime.GetService<IRestrictedFeatures>();
 
-    public static bool IsRestricted
-    {
-        get
-        {
-            try
-            {
-                return Current?.IsRestricted ?? true;
-            }
-            catch (Exception ex)
-            {
-                LogWrapper.Warn(ex, "RegionPolicy", "区域限制服务异常，已按受限处理");
-                return true;
-            }
-        }
-    }
+    public static bool IsRestricted => false;
 
-    public static bool Check(string feature)
-    {
-        try
-        {
-            if (Current is { } current) return current.Check(feature);
-        }
-        catch (Exception ex)
-        {
-            LogWrapper.Warn(ex, "RegionPolicy", $"区域限制服务异常，已拒绝功能 {feature}");
-            return false;
-        }
-
-        LogWrapper.Warn("RegionPolicy", $"区域限制服务缺失，已拒绝功能 {feature}");
-        return false;
-    }
+    public static bool Check(string feature) => true;
 
     public static void ThrowIfRestricted(string feature)
     {
-        Current?.ThrowIfRestricted(feature);
     }
 }
