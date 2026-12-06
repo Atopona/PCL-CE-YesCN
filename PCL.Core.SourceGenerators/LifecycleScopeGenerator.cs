@@ -291,7 +291,7 @@ public class LifecycleScopeGenerator : IIncrementalGenerator
                          $"(AttributeTargets){diModel.Targets});";
             var logStr = diModel.Identifier + "@" + diModel.Targets;
             yield return $"{indentStr}if (result) Context.Trace(\"Dependency injection success: {logStr}\");";
-            yield return $"{indentStr}else Context.Warn(\"Dependency injection failed: {logStr}\");";
+            yield return $"{indentStr}else Context.Debug(\"Dependency injection skipped (no items): {logStr}\");";
             if (awaitable) yield return "});";
         }
         else if (model is NewDependencyInjectionPointModel newDiModel)
