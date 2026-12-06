@@ -1,3 +1,4 @@
+using PCL.Core.Logging;
 using PCL.Navigation;
 
 namespace PCL.UI.Bridges;
@@ -15,7 +16,7 @@ public sealed class CompLocalUiBridge : ICompLocalUi
         LauncherCommon.RunInUi(() =>
         {
             if (PageRouter.CurrentPage is ICompLocalPage page) page.RefreshModList();
-            else UiInteraction.WarnMissing(nameof(RefreshModList), "COMPLOCAL");
+            else LogWrapper.Debug("UI", "跳过 RefreshModList：当前页面已离开本地资源页");
         });
     }
 

@@ -1,0 +1,6 @@
+<Project>
+    <!-- Microsoft.NET.Sdk 默认会在所有配置中注入 TRACE，导致 LogLevel.Warning 在 Release/Beta 中弹出红框提示；此处按上游 Directory.Build.props 原意在发布配置中关闭 TRACE。 -->
+    <PropertyGroup Condition="'$(Configuration)' == 'Release' Or '$(Configuration)' == 'Beta' Or '$(Configuration)' == 'Publish'">
+        <DisableDiagnosticTracing>true</DisableDiagnosticTracing>
+    </PropertyGroup>
+</Project>
