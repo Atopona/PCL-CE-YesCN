@@ -27,7 +27,7 @@
 - `scripts/fork/sync_upstream.py` / `scripts/fork/sync-upstream.ps1`：一键同步上游 `upstream/dev`
 - `.github/workflows/sync-upstream.yml`：每 6 小时自动同步上游、重应用补丁、在 .NET 11 CI 环境下编译测试通过后才推送到本 Fork
 - `.github/workflows/fork-region-guard.yml`：每次 Push / PR 自动运行全局限制审计
-- `.github/workflows/fork-release.yml`：Fork 专用发布工作流，支持一键构建 **Windows 单 EXE**（`PCL2_CE_Release_x64.exe` / `PCL2_CE_Release_ARM64.exe`）并自动发布 GitHub Release（不依赖 macOS 构建机、不触发 MirrorChyan 上传）
+- `.github/workflows/fork-release.yml`：Fork 专用发布工作流，一次性构建 Windows 3 种形态（单 EXE、`WithRuntime` 内置 .NET 10 单 EXE、ZIP 压缩包）并生成简洁版 Release 说明（不依赖 macOS 构建机、不触发 MirrorChyan 上传）
 
 ---
 
@@ -82,14 +82,17 @@ python scripts/fork/sync_upstream.py --push
    - 使用默认 `GITHUB_TOKEN` 时，若上游某次提交修改了 `.github/workflows/` 下的文件，GitHub 会拒绝默认 Token 推送工作流改动；且默认 Token 的推送不会级联触发 `Build (CI)`。
    - 如希望全自动同步工作流改动并自动触发 `Build (CI)`，可在仓库 **Settings → Secrets and variables → Actions** 中添加名为 `FORK_SYNC_PAT` 的 Personal Access Token（具备 `repo` 与 `workflow` 权限）。若不配置，遇到上游改动工作流文件时在本地执行一次 `.\scripts\fork\sync-upstream.ps1` + `git push origin dev` 即可。
 
-### 方式 C：发布 Windows 单 EXE（GitHub Release）
+### 方式 C：发布 Windows 3 种形态安装包（GitHub Release）
 
-在 GitHub 仓库页面打开 **Actions → Fork Release (Single EXE) → Run workflow**：
+在 GitHub 仓库页面打开 **Actions → Fork Release (3 Variants) → Run workflow**：
 
 - `configuration`：选择 `Release`（正式版）或 `Beta`（预发布版）；
 - `version`：填写版本号（如 `2.15.2` 或 `v2.15.2`，工作流会自动规范化 SemVer，不会触发 `NU1201`）；
-- `self_contained`：默认不勾选（约 25–30 MB 单 EXE，需本机已装 .NET 10 Runtime，与上游原版一致）；勾选后会把 .NET 10 Runtime 一并打包进单 EXE（体积更大但开箱即用）；
-- `include_linux` / `include_macos`：默认关闭（约 2–3 分钟即可完成 Windows 单 EXE 发布，不会被 GitHub macOS 机池排队卡住）。
+- 每次运行默认都会同时构建 Windows x64 与 ARM64 的 3 个版本：
+  - `PCL2_CE_<Config>_<x64|ARM64>.exe`：单文件 EXE（需本机已装 .NET 10 Runtime）
+  - `PCL2_CE_<Config>_<x64|ARM64>_WithRuntime.exe`：单文件 EXE + 内置 .NET 10 Runtime（免装运行库、开箱即用）
+  - `PCL2_CE_<Config>_windows_<x64|ARM64>.zip`：常规绿色文件夹压缩包
+- `include_linux` / `include_macos`：默认关闭（约 3 分钟即可完成全套 Windows 发布，不会被 GitHub macOS 机池排队卡住）。
 
 ---
 
