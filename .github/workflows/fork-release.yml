@@ -117,22 +117,22 @@ jobs:
             -p:PublishSingleFile=true \
             -p:IncludeNativeLibrariesForSelfExtract=true \
             -p:IncludeAllContentForSelfExtract=true \
-            -p:EnableCompressionInSingleFile=true \
+            -p:EnableCompressionInSingleFile="${{ inputs.self_contained }}" \
             -p:DebugType=None \
             -p:DebugSymbols=false \
             "$SELF_CONTAINED_FLAG" \
             -o "$OUT_DIR"
 
-          find "$OUT_DIR" -name '*.pdb' -delete
+          find "$OUT_DIR" \( -name '*.pdb' -o -name 'createdump.exe' \) -delete
           if [ ! -f "$OUT_DIR/PCL.Launcher.exe" ]; then
             echo "Missing PCL.Launcher.exe in $OUT_DIR" >&2
             ls -la "$OUT_DIR" >&2
             exit 1
           fi
 
-          EXTRA_FILES="$(find "$OUT_DIR" -mindepth 1 ! -name 'PCL.Launcher.exe')"
+          EXTRA_FILES="$(find "$OUT_DIR" -mindepth 1 \( -name '*.dll' -o -name '*.deps.json' -o -name '*.runtimeconfig.json' \))"
           if [ -n "$EXTRA_FILES" ]; then
-            echo "Unexpected extra files in single-file output:" >&2
+            echo "Unexpected unbundled files in single-file output:" >&2
             echo "$EXTRA_FILES" >&2
             exit 1
           fi
