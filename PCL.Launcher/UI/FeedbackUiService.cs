@@ -34,16 +34,32 @@ internal static class UiLogBridge
                 break;
 
             case LauncherLogLevel.Msgbox:
+            {
+                var content = userSummary ?? text;
+                if (exception is not null)
+                {
+                    var baseMessage = exception.GetBaseException().Message;
+                    var detail = string.Equals(exception.Message, baseMessage, StringComparison.Ordinal)
+                        ? exception.Message
+                        : $"{exception.Message} ({baseMessage})";
+                    if (!string.IsNullOrWhiteSpace(detail)
+                        && !content.Contains(detail, StringComparison.Ordinal))
+                    {
+                        content += Environment.NewLine + Environment.NewLine + detail;
+                    }
+                }
+
                 DialogService.Instance.ShowNotification(
                     new TextDialogRequest
                     {
                         Title = string.IsNullOrWhiteSpace(title)
                             ? Lang.Text("SystemDialog.Error.Title")
                             : title,
-                        Content = userSummary ?? text,
+                        Content = content,
                         IsWarn = true
                     });
                 break;
+            }
 
             case LauncherLogLevel.Feedback:
                 FeedbackUiService.Show(exception, text, userSummary, title, false);
