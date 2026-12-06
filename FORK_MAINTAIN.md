@@ -98,7 +98,7 @@ python scripts/fork/sync_upstream.py --push
 
 ## 四、当审计或合并报错时如何处理
 
-- **仅 6 个受管文件冲突**：同步脚本会自动取上游最新版本并重新幂等应用 Fork 补丁，无需手动处理。
+- **仅 6 个受管文件或 `README*.md` 冲突**：同步脚本会自动对 6 个受管代码文件取上游版本并重新幂等应用 Fork 补丁，对 `README.md` / `README-EN.md` / `README-ZH_TW.md` 保留本 Fork 版本，无需手动处理。
 - **`apply_fork_patches.py --check` 报新限制告警**：说明上游在其他文件中新增了区域检测或限制逻辑（审计输出会直接指出精确文件路径与行号）。审查对应代码并将其一并纳入 `scripts/fork/apply_fork_patches.py` 即可。
 - **独立运行审计或重应用补丁**：
 

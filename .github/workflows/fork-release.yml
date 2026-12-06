@@ -297,6 +297,7 @@ jobs:
         env:
           CFG: ${{ inputs.configuration }}
           VER: ${{ needs.prepare.outputs.version }}
+          REPO: ${{ github.repository }}
           INCLUDE_LINUX: ${{ inputs.include_linux }}
           INCLUDE_MACOS: ${{ inputs.include_macos }}
         run: |
@@ -310,57 +311,93 @@ jobs:
 
           cfg = os.environ["CFG"]
           ver = os.environ["VER"]
+          repo = os.environ["REPO"]
           short_sha = os.environ["SHORT_SHA"]
           commit_title = os.environ["COMMIT_TITLE"]
           inc_linux = os.environ["INCLUDE_LINUX"] == "true"
           inc_macos = os.environ["INCLUDE_MACOS"] == "true"
 
+          base_url = f"https://github.com/{repo}/releases/download/v{ver}"
+          release_dir = Path("release")
+
+          def link(filename: str) -> str:
+              return f"[{filename}]({base_url}/{filename})"
+
+          def size_str(filename: str) -> str:
+              p = release_dir / filename
+              if not p.exists():
+                  return "-"
+              return f"{p.stat().st_size / (1024 * 1024):.1f} MB"
+
+          win_rows = [
+              (f"PCL2_CE_{cfg}_x64_WithRuntime.exe", "x64（常见 64 位电脑）", "**免安装**（内置 .NET 10）", "单文件 EXE，双击即用（推荐）"),
+              (f"PCL2_CE_{cfg}_x64.exe", "x64（常见 64 位电脑）", "需已装 [.NET 10 Runtime](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)", "单文件 EXE"),
+              (f"PCL2_CE_{cfg}_windows_x64.zip", "x64（常见 64 位电脑）", "需已装 [.NET 10 Runtime](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)", "ZIP 压缩包（须完整解压后运行 `PCL.Launcher.exe`）"),
+              (f"PCL2_CE_{cfg}_ARM64_WithRuntime.exe", "ARM64 设备", "**免安装**（内置 .NET 10）", "单文件 EXE，双击即用"),
+              (f"PCL2_CE_{cfg}_ARM64.exe", "ARM64 设备", "需已装 .NET 10 Runtime", "单文件 EXE"),
+              (f"PCL2_CE_{cfg}_windows_ARM64.zip", "ARM64 设备", "需已装 .NET 10 Runtime", "ZIP 压缩包（须完整解压后运行 `PCL.Launcher.exe`）"),
+          ]
+
+          table_lines = "\n".join(
+              f"| {link(name)} | {size_str(name)} | {arch} | {runtime} | {desc} |"
+              for name, arch, runtime, desc in win_rows
+          )
+
           sections = [dedent(f"""\
           ## 版本详情
 
           - **分支版本**：`v{ver}`（`{cfg}` / 提交 `{short_sha}`）
-          - **分支说明**：基于上游 `PCL-Community/PCL-CE` 自动同步构建，**已移除中国大陆地区功能限制**，默认关闭自动覆盖更新。
+          - **分支说明**：基于上游 [`PCL-Community/PCL-CE`](https://github.com/PCL-Community/PCL-CE) 同步构建，**已移除中国大陆地区功能限制**，默认关闭自动覆盖更新。
           - **最新提交**：{commit_title}
 
-          ## 文件说明（后缀与格式对照）
+          ## 直接下载（按文件后缀与格式选择）
 
           ### Windows
 
-          | 文件名 | 架构 | 运行库要求 | 形态说明 |
-          | --- | --- | --- | --- |
-          | `PCL2_CE_{cfg}_x64_WithRuntime.exe` | x64（常见 64 位电脑） | **免安装**（已内置 .NET 10） | 单文件 EXE，双击即用 |
-          | `PCL2_CE_{cfg}_x64.exe` | x64（常见 64 位电脑） | 需本机已装 [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0) | 单文件 EXE，体积更小 |
-          | `PCL2_CE_{cfg}_windows_x64.zip` | x64（常见 64 位电脑） | 需本机已装 [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0) | 绿色压缩包（须全部解压后运行 `PCL.Launcher.exe`） |
-          | `PCL2_CE_{cfg}_ARM64_WithRuntime.exe` | ARM64 设备 | **免安装**（已内置 .NET 10） | 单文件 EXE，双击即用 |
-          | `PCL2_CE_{cfg}_ARM64.exe` | ARM64 设备 | 需本机已装 .NET 10 Desktop Runtime | 单文件 EXE，体积更小 |
-          | `PCL2_CE_{cfg}_windows_ARM64.zip` | ARM64 设备 | 需本机已装 .NET 10 Desktop Runtime | 绿色压缩包（须全部解压后运行 `PCL.Launcher.exe`） |
-          """)]
+          | 下载链接（点击即下） | 大小 | 架构 | 运行库要求 | 形态说明 |
+          | --- | --- | --- | --- | --- |
+          """) + table_lines + "\n"]
 
           if inc_linux:
-              sections.append(dedent(f"""\
-              ### Linux
-
-              - `PCL2_CE_{cfg}_linux_<x64|ARM64>.AppImage`：便携 AppImage 单文件包
-              - `PCL2_CE_{cfg}_linux_<x64_amd64|ARM64_arm64>.deb`：Debian / Ubuntu 安装包
-              - `PCL2_CE_{cfg}_linux_<x64_x86_64|ARM64_aarch64>.rpm`：Fedora / RHEL 系安装包
-              """))
+              linux_files = [
+                  (f"PCL2_CE_{cfg}_linux_x64.AppImage", "x64 便携 AppImage 单文件"),
+                  (f"PCL2_CE_{cfg}_linux_x64_amd64.deb", "x64 Debian / Ubuntu 安装包"),
+                  (f"PCL2_CE_{cfg}_linux_x64_x86_64.rpm", "x64 Fedora / RHEL 安装包"),
+                  (f"PCL2_CE_{cfg}_linux_ARM64.AppImage", "ARM64 便携 AppImage 单文件"),
+                  (f"PCL2_CE_{cfg}_linux_ARM64_arm64.deb", "ARM64 Debian / Ubuntu 安装包"),
+                  (f"PCL2_CE_{cfg}_linux_ARM64_aarch64.rpm", "ARM64 Fedora / RHEL 安装包"),
+              ]
+              linux_lines = "\n".join(
+                  f"- {link(name)}（{size_str(name)}）：{desc}"
+                  for name, desc in linux_files
+              )
+              sections.append("### Linux\n\n" + linux_lines + "\n")
 
           if inc_macos:
-              sections.append(dedent(f"""\
-              ### macOS
+              macos_files = [
+                  (f"PCL2_CE_{cfg}_macos_ARM64.dmg", "Apple Silicon (M 系列) 磁盘镜像安装包"),
+                  (f"PCL2_CE_{cfg}_macos_ARM64.zip", "Apple Silicon (M 系列) `.app` 压缩包"),
+                  (f"PCL2_CE_{cfg}_macos_x64.dmg", "Intel Mac 磁盘镜像安装包"),
+                  (f"PCL2_CE_{cfg}_macos_x64.zip", "Intel Mac `.app` 压缩包"),
+              ]
+              macos_lines = "\n".join(
+                  f"- {link(name)}（{size_str(name)}）：{desc}"
+                  for name, desc in macos_files
+              )
+              sections.append("### macOS\n\n" + macos_lines + "\n")
 
-              - `PCL2_CE_{cfg}_macos_<ARM64|x64>.dmg`：macOS 磁盘镜像（Apple Silicon 选 `ARM64`，Intel 选 `x64`）
-              - `PCL2_CE_{cfg}_macos_<ARM64|x64>.zip`：macOS `.app` 应用压缩包
-              """))
+          rec_standalone = f"PCL2_CE_{cfg}_x64_WithRuntime.exe"
+          rec_single = f"PCL2_CE_{cfg}_x64.exe"
+          rec_zip = f"PCL2_CE_{cfg}_windows_x64.zip"
 
           sections.append(dedent(f"""\
           > `*.sigstore.json` 为 Sigstore 构建签名校验文件，普通用户无需下载。
 
-          ## 如何下载所需版本
+          ## 如何选择并下载所需版本
 
-          1. **绝大多数 Windows 电脑（推荐）**：直接下载 **`PCL2_CE_{cfg}_x64_WithRuntime.exe`**，无需安装任何运行库即可直接运行。
-          2. **已安装 .NET 10 Desktop Runtime**：可下载更轻量的 **`PCL2_CE_{cfg}_x64.exe`**（单文件），或下载 **`PCL2_CE_{cfg}_windows_x64.zip`** 完整解压后运行 `PCL.Launcher.exe`。
-          3. **ARM64 架构 Windows 设备（如骁龙笔记本）**：请下载文件名中带有 **`ARM64`** 的对应版本。
+          1. **绝大多数 Windows 电脑（推荐）**：直接点击下载 {link(rec_standalone)}，内置 `.NET 10 Runtime`，无需额外安装运行环境即可运行。
+          2. **本机已安装 .NET 10 Desktop Runtime**：可选择体积稍小的单文件 {link(rec_single)}，或下载绿色压缩包 {link(rec_zip)}（**需完整解压整个文件夹**后运行 `PCL.Launcher.exe`）。
+          3. **ARM64 架构 Windows 设备（如骁龙本）**：请点击上方表格中文件名带 **`ARM64`** 的对应链接。
           """))
 
           Path("RELEASE_NOTES.md").write_text("\n".join(sections), encoding="utf-8")

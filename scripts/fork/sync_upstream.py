@@ -26,6 +26,11 @@ FORBIDDEN_ORIGIN_PATTERNS = (
     "pcl-community/pcl-ce",
     "pcl-community/pcl2-ce",
 )
+FORK_OWNED_FILES = (
+    "README.md",
+    "README-EN.md",
+    "README-ZH_TW.md",
+)
 
 
 def run_git(
@@ -134,10 +139,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[INFO] 发现上游 {ahead_count} 个新提交（最新：{upstream_sha}），开始合并...")
 
         managed_set = {p.as_posix() for p in MANAGED_PATCH_FILES}
+        fork_owned_set = set(FORK_OWNED_FILES)
+        auto_resolvable_set = managed_set | fork_owned_set
+
         merge_res = run_git(["merge", "--no-commit", "--no-ff", upstream_ref], check=False)
         if merge_res.returncode != 0:
             unmerged = get_unmerged_files()
-            unexpected = [f for f in unmerged if f not in managed_set]
+            unexpected = [f for f in unmerged if f not in auto_resolvable_set]
             if unexpected:
                 print(
                     "[ERROR] 以下非受管文件存在合并冲突，需要人工处理：",
@@ -149,6 +157,23 @@ def main(argv: list[str] | None = None) -> int:
                     abort_merge_if_in_progress()
                     print("[INFO] 已执行 git merge --abort 恢复工作区。", file=sys.stderr)
                 return 1
+
+            fork_owned_conflicts = [f for f in unmerged if f in fork_owned_set]
+            if fork_owned_conflicts:
+                print(
+                    f"[INFO] 保留本 Fork 自有文件（{', '.join(fork_owned_conflicts)}）..."
+                )
+                checkout_ours = run_git(["checkout", "--ours", "--", *fork_owned_conflicts], check=False)
+                if checkout_ours.returncode != 0:
+                    print(
+                        "[ERROR] 保留 Fork 自有文件失败：\n"
+                        + (checkout_ours.stderr or checkout_ours.stdout),
+                        file=sys.stderr,
+                    )
+                    if args.abort_on_conflict:
+                        abort_merge_if_in_progress()
+                    return 1
+                run_git(["add", "--", *fork_owned_conflicts])
 
             managed_conflicts = [f for f in unmerged if f in managed_set]
             if managed_conflicts:

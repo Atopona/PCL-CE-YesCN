@@ -4,35 +4,39 @@
 
 <img src="PCL.Launcher/Assets/Images/icon.svg" alt="Logo" width="80" height="80">
 
-# PCL Community Edition
+# PCL CE (YesCN)
 
-[![Stars](https://img.shields.io/github/stars/PCL-Community/PCL-CE?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHBhdGggZD0iTTggLjI1YS43NS43NSAwIDAgMSAuNjczLjQxOGwxLjg4MiAzLjgxNSA0LjIxLjYxMmEuNzUuNzUgMCAwIDEgLjQxNiAxLjI3OWwtMy4wNDYgMi45Ny43MTkgNC4xOTJhLjc1MS43NTEgMCAwIDEtMS4wODguNzkxTDggMTIuMzQ3bC0zLjc2NiAxLjk4YS43NS43NSAwIDAgMS0xLjA4OC0uNzlsLjcyLTQuMTk0TC44MTggNi4zNzRhLjc1Ljc1IDAgMCAxIC40MTYtMS4yOGw0LjIxLS42MTFMNy4zMjcuNjY4QS43NS43NSAwIDAgMSA4IC4yNVoiIGZpbGw9IiNlYWM1NGYiLz48L3N2Zz4=&logoSize=auto&label=stars&labelColor=444444&color=eac54f)](https://github.com/PCL-Community/PCL-CE/)
-![GitHub Release](https://img.shields.io/github/v/release/PCL-Community/PCL-CE?label=release&logo=github&style=for-the-badge)
-![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/PCL-Community/PCL-CE/build-test.yml?style=for-the-badge)
+![GitHub Release](https://img.shields.io/github/v/release/Atopona/PCL-CE-YesCN?label=release&logo=github&style=for-the-badge)
+![Build (CI)](https://img.shields.io/github/actions/workflow/status/Atopona/PCL-CE-YesCN/build-test.yml?branch=dev&label=build&style=for-the-badge)
+![Fork Region Guard](https://img.shields.io/github/actions/workflow/status/Atopona/PCL-CE-YesCN/fork-region-guard.yml?branch=dev&label=region%20guard&style=for-the-badge)
+![GitHub Downloads](https://img.shields.io/github/downloads/Atopona/PCL-CE-YesCN/total?style=for-the-badge)
 
-[![Issues](https://img.shields.io/github/issues/PCL-Community/PCL-CE?style=for-the-badge&label=issues&labelColor=444444&color=1F883D&logo=github)](https://github.com/PCL-Community/PCL-CE/issues)
-[![Pull requests](https://img.shields.io/github/issues-pr/PCL-Community/PCL-CE?style=for-the-badge&label=pull%20requests&labelColor=444444&color=1F883D&logo=github)](https://github.com/PCL-Community/PCL-CE/pulls)
-![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/PCL-Community/PCL-CE/total?style=for-the-badge)
-[![嗶哩嗶哩](https://img.shields.io/badge/貼文-bilibili-00A4DB?style=for-the-badge&labelColor=444444&logo=bilibili)](https://space.bilibili.com/3546847192811755/dynamic) <br />
-
-<a href="https://trendshift.io/repositories/21800?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-21800" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/21800/daily?language=C%23" alt="PCL-Community%2FPCL-CE | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/21800" target="_blank"><img src="https://trendshift.io/api/badge/repositories/21800" alt="PCL-Community%2FPCL-CE | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
-
-[社群版下載](https://github.com/PCL-Community/PCL-CE/releases/latest) |
-[上游儲存庫](https://github.com/Meloong-Git/PCL)
-
-[提交問題](https://github.com/PCL-Community/PCL-CE/issues/new/choose) |
-[貢獻指南](https://github.com/PCL-Community/PCL-CE/wiki/开发指南)
+[下載最新版本](https://github.com/Atopona/PCL-CE-YesCN/releases/latest) |
+[上游儲存庫 (PCL-Community/PCL-CE)](https://github.com/PCL-Community/PCL-CE)
 
 </div>
 
-PCL CE 是基於 PCL 開放原始碼二次開發的社群版本，包括了主線暫未製作的功能和改進！
+本儲存庫（`Atopona/PCL-CE-YesCN`）是基於 [PCL-Community/PCL-CE](https://github.com/PCL-Community/PCL-CE) 維護的衍生分支，旨在確保 **中國大陸地區使用者也能正常使用 PCL CE 的全部功能**，並與上游保持長期同步。
 
-社群版的版本號與主線並非嚴格對應關係，也請不要向官方儲存庫回饋社群版問題。
+## ✨ 分支特性
 
-歡迎大家來用用看！
+- **移除中國大陸地區功能限制**：完整恢復 Minecraft 遊戲下載與安裝、模組載入器安裝、資源補全／修復、實例重設、用戶端另存以及本機／線上／自動整合包安裝功能。
+- **跨平台中國時區相容**：補齊 macOS / Linux 下中國大陸 IANA 時區支援，與 Windows 行為保持一致。
+- **自動同步與防回退稽核**：透過 GitHub Actions 定時同步上游 `PCL-Community/PCL-CE` 的最新提交，並在每次同步和建置前自動稽核，防止限制邏輯回流。
+- **保護本機分支不被覆蓋**：預設關閉啟動器內建自動更新，避免上游正式版覆蓋本無限制版本。
+- **修復發行建置彈窗與錯誤顯示**：在 `Release` / `Beta` 中按預期關閉 `TRACE` 巨集以消除內部警告彈窗，並在啟動失敗彈窗中直接展示具體異常資訊。
 
-**開發群:** [599620549](https://qm.qq.com/q/PNQA4Md8wc) | **使用者 1 群:** [1028074835](https://qm.qq.com/q/qrMGJo8BQQ) | **使用者 2 群:** [1070029541](https://qm.qq.com/q/lBywbDMWhG)
+> 本分支與上游 [PCL-Community/PCL-CE](https://github.com/PCL-Community/PCL-CE) 相互獨立，請勿向原版 PCL 或 PCL-CE 上游儲存庫回饋本分支相關問題。
+
+## 📦 Windows 版本選擇指南
+
+在 [Releases](https://github.com/Atopona/PCL-CE-YesCN/releases/latest) 頁面中，每個版本預設提供三種形態（支援 `x64` 與 `ARM64`）：
+
+| 檔案字尾 | 執行階段要求 | 說明 |
+| --- | --- | --- |
+| `*_WithRuntime.exe` | **免安裝**（已內建 .NET 10） | **推薦絕大多數 Windows 使用者下載**，單檔案 EXE 點兩下即可使用 |
+| `*_x64.exe` / `*_ARM64.exe` | 需本機已安裝 [.NET 10 Desktop Runtime](https://get.dot.net/10) | 單檔案 EXE，體積更小 |
+| `*_windows_*.zip` | 需本機已安裝 [.NET 10 Desktop Runtime](https://get.dot.net/10) | 綠色壓縮包，須完整解壓整個資料夾後執行 `PCL.Launcher.exe` |
 
 ## 💻 支援平台
 
@@ -40,15 +44,13 @@ PCL CE 是基於 PCL 開放原始碼二次開發的社群版本，包括了主�
 
 | 版本 | 架構 | 支援情況 | 環境要求 |
 |---|---|---|---|
-| Windows 11 24H2 (E) / 25H2 或以上 | x64、ARM64 | ✅ 完整支援 | [.NET 10 Runtime](https://get.dot.net/10) |
-| Windows 10 21H2 / 22H2 | x64、ARM64 | ✅ 完整支援 | [.NET 10 Runtime](https://get.dot.net/10) |
-| Windows Server 2022 (20348) 或以上 | x64、ARM64 | ✅ 完整支援 | [.NET 10 Runtime](https://get.dot.net/10) |
-| Windows 10 1607 (E) / 1809 (E) | x64 | ⚠️ 有限支援 | [.NET 10 Runtime](https://get.dot.net/10) |
+| Windows 11 24H2 (E) / 25H2 或以上 | x64、ARM64 | ✅ 完整支援 | [.NET 10 Runtime](https://get.dot.net/10)（`WithRuntime.exe` 已內建） |
+| Windows 10 21H2 / 22H2 | x64、ARM64 | ✅ 完整支援 | [.NET 10 Runtime](https://get.dot.net/10)（`WithRuntime.exe` 已內建） |
+| Windows Server 2022 (20348) 或以上 | x64、ARM64 | ✅ 完整支援 | [.NET 10 Runtime](https://get.dot.net/10)（`WithRuntime.exe` 已內建） |
+| Windows 10 1607 (E) / 1809 (E) | x64 | ⚠️ 有限支援 | [.NET 10 Runtime](https://get.dot.net/10)（`WithRuntime.exe` 已內建） |
 | 其他 Windows 11 / 10 / Windows Server、Windows 8.x、7 或更低版本 | / | ❌ 不支援 | / |
 
 `(E)` 指 Enterprise LTSC / ESU / Server 版本。
-
-位於官方支援週期內的 Windows Insider Preview 版本通常一併受到完整支援，但部分功能有時可能無法正常運作。遇到問題可以嘗試提交 Issue。
 
 ### Linux
 
@@ -69,31 +71,8 @@ PCL CE 是基於 PCL 開放原始碼二次開發的社群版本，包括了主�
 | macOS 12 Monterey ~ 14 Sonoma | Apple Silicon (ARM64)、Intel (x64) | ⚠️ 有限支援 | [.NET 10 Runtime](https://get.dot.net/10) |
 | macOS 11 Big Sur 或更低版本 | / | ❌ 不支援 | / |
 
-最新的 macOS Beta 版通常一併受到完整支援，但部分功能有時可能無法正常運作。遇到問題可以嘗試提交 Issue。
-
-**✅ 完整支援**：會盡量提供支援，但請先確保使用最新版本。
-
-**⚠️ 有限支援**：這些平台通常可以執行，但無法保證所有功能正常。遇到問題時，社群會視情況協助。可能需要先升級到完整支援的平台才可以獲得進一步支援。
-
-**❌ 不支援**：這些平台基本無法正常使用，甚至可能無法啟動。請升級系統後再執行 PCL CE。
-
-**注**：
-- 社群只為最新版本的啟動器提供支援。
-- 有些問題與系統環境有關。例如系統元件不完整時，仍需升級系統才能繼續獲得支援。
-- 建議使用較新的作業系統，以獲得更好的體驗。
-- 在不受支援的系統上仍可嘗試執行，但可能遇到更多問題。
-
 ## 🔒 授權條款
 
-- `PCL.Launcher/` 和 `PCL.Launcher.Core/` 使用 [自訂授權條款](https://github.com/PCL-Community/PCL-CE/blob/dev/PCL.Launcher.Core/LICENCE)
-- `其餘所有目錄` 使用 [Apache License 2.0](https://github.com/PCL-Community/PCL-CE/blob/dev/LICENSE)
-
-## 🌟 統計資料
-![Alt](https://repobeats.axiom.co/api/embed/3e46296e6e3a134991a783480fd2f62723bb0353.svg "Repobeats analytics image")
-
-[![Star History Chart](https://api.star-history.com/svg?repos=PCL-Community/PCL-CE&type=Date)](https://www.star-history.com/#PCL-Community/PCL-CE&Date)
-
-**此頁瀏覽量**（總計 / 今日）：[![Hits](https://hits.zkitefly.eu.org/?tag=https://github.com/PCL-Community/PCL-CE)](https://hits.zkitefly.eu.org/?tag=https://github.com/PCL-Community/PCL-CE&web=true)
-## ❤️ 貢獻者
-
-[![](https://contrib.rocks/image?repo=PCL-Community/PCL-CE)](https://github.com/PCL-Community/PCL-CE/graphs/contributors)
+- `PCL.Launcher/` 和 `PCL.Launcher.Core/` 使用 [自訂授權條款](PCL.Launcher.Core/LICENCE)
+- `其餘所有目錄` 使用 [Apache License 2.0](LICENSE)
+- 上游專案：[PCL-Community/PCL-CE](https://github.com/PCL-Community/PCL-CE)
