@@ -18,6 +18,15 @@
 
 This repository (`Atopona/PCL-CE-YesCN`) is a maintained fork of [PCL-Community/PCL-CE](https://github.com/PCL-Community/PCL-CE) designed to ensure **all PCL CE features work normally in Mainland China** while staying continuously synchronized with upstream updates.
 
+> [!WARNING]
+> **Microsoft (premium) account sign-in is currently unavailable**
+>
+> This fork's builds use their own Microsoft Entra application as the OAuth client, which has **not yet passed Minecraft's App ID review**. Until it is approved, sign-in fails at the last step — `api.minecraftservices.com/authentication/login_with_xbox` returns `403 Forbidden` (`Invalid app registration`), so the browser sign-in appears to succeed and the launcher then immediately reports a login failure.
+>
+> - In the meantime, use **offline sign-in** or **third-party sign-in (Authlib-Injector)**; all other features (downloads, installation, file repair, launching, modpacks, etc.) work normally;
+> - If you need premium sign-in, temporarily use a launcher that has already been approved, such as [upstream PCL CE](https://github.com/PCL-Community/PCL-CE);
+> - No new build will be needed once the application is approved — just sign in again. Review portal: <https://aka.ms/mce-reviewappid>.
+
 ## ✨ Fork Highlights
 
 - **Mainland China Restrictions Removed**: Restores full access to Minecraft downloads/installations, mod loader installation, file repair/reset, client saving, and local/online/automatic modpack installation in Mainland China.

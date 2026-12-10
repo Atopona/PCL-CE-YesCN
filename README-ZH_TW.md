@@ -18,6 +18,15 @@
 
 本儲存庫（`Atopona/PCL-CE-YesCN`）是基於 [PCL-Community/PCL-CE](https://github.com/PCL-Community/PCL-CE) 維護的衍生分支，旨在確保 **中國大陸地區使用者也能正常使用 PCL CE 的全部功能**，並與上游保持長期同步。
 
+> [!WARNING]
+> **微軟（正版）帳號登入目前無法使用**
+>
+> 本分支的建置使用自有的 Microsoft Entra 應用程式作為 OAuth 用戶端，該應用程式**尚未通過 Minecraft 官方 App ID 審核**。審核通過之前，微軟登入會在最後一步呼叫 `api.minecraftservices.com/authentication/login_with_xbox` 時回傳 `403 Forbidden`（`Invalid app registration`），表現為「網頁登入成功」之後立刻提示「登入失敗」。
+>
+> - 審核期間請使用**離線登入**或**第三方登入（Authlib-Injector）**啟動遊戲，其餘功能（下載、安裝、補全、啟動、整合包等）不受影響；
+> - 確需正版登入時，請暫時改用已通過審核的啟動器，例如 [官方 PCL CE](https://github.com/PCL-Community/PCL-CE)；
+> - 審核通過後無需更換啟動器，重新登入一次即可恢復正常。審核入口：<https://aka.ms/mce-reviewappid>。
+
 ## ✨ 分支特性
 
 - **移除中國大陸地區功能限制**：完整恢復 Minecraft 遊戲下載與安裝、模組載入器安裝、資源補全／修復、實例重設、用戶端另存以及本機／線上／自動整合包安裝功能。
